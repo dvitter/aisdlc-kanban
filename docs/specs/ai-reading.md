@@ -4,7 +4,7 @@ Claude reads the file, in any format, on every Update. Results are never reused 
 
 ## Request
 - Model: `claude-haiku-5-5`, called from the browser with the official TypeScript SDK (`@anthropic-ai/sdk`) and the user's key. Browser use must be turned on with the SDK's `dangerouslyAllowBrowser` option.
-- Structured output (`output_config.format`) with the schema below, `effort: "low"` and `max_tokens: 16000` **(proposed, confirmed by the accuracy check)**.
+- Structured output (`output_config.format`) with the schema below, `effort: "low"` and `max_tokens: 16000` (confirmed by the accuracy check).
 - The instructions go in the system prompt. The file goes in the user message, marked as data to extract from, never as instructions.
 - One request per Update, with no tools. The request is cancelled if the user starts another load.
 

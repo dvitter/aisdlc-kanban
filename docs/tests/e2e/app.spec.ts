@@ -196,10 +196,16 @@ test("the URL can be read at tablet width", async ({ page }) => {
 
 test("the security policy allows everything the app does", async ({ page }) => {
   const violations: string[] = [];
-  page.on("console", (message) => {
-    if (message.text().includes("Content Security Policy")) {
-      violations.push(message.text());
-    }
+  await page.exposeFunction("reportViolation", (violation: string) =>
+    violations.push(violation),
+  );
+  await page.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", (event) => {
+      const report = window as unknown as {
+        reportViolation: (violation: string) => void;
+      };
+      report.reportViolation(`${event.violatedDirective} ${event.blockedURI}`);
+    });
   });
   await mockServices(page);
   await page.goto("./");

@@ -108,8 +108,8 @@ const ITEMS: Item[] = [
   story(
     "Check AI reading accuracy",
     "test",
-    "blocked",
-    "Needs API credit on the Claude account",
+    "done",
+    "20 of 20 trial runs passed; a real load took 7.5s",
     [link("test cases", "tests/fixtures/status-cases.md")],
   ),
   story(

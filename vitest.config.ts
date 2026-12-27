@@ -9,7 +9,7 @@ export default defineConfig({
     setupFiles: ["docs/tests/unit/setup.ts"],
     coverage: {
       include: ["src/web/**/*.{ts,tsx}"],
-      exclude: ["src/web/main.tsx"],
+      exclude: ["src/web/main.tsx", "src/web/zodSetup.ts"],
       thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
     },
   },

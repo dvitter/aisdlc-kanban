@@ -2,7 +2,7 @@
 
 A website that shows where a project's work stands across the AI SDLC stages. Point it at a public GitHub repo and it reads the repo's `STATUS.md` and lays out each story and issue on a Kanban board. It works in desktop and mobile browsers.
 
-**Status:** the MVP is built but not yet published. AI reading accuracy and real devices are still to be tested. See [STATUS.md](docs/STATUS.md).
+**Status:** the MVP is built but not yet published. AI reading passed its accuracy trial; real devices are still to be tested. See [STATUS.md](docs/STATUS.md).
 
 ![Mockup of the desktop board](docs/mockups/07-pipeline.png)
 
