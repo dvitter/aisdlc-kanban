@@ -1,0 +1,37 @@
+#!/bin/sh
+# Scan the commits being pushed with gitleaks. Any failure blocks the push.
+# Git passes the remote name as $1 and one line per ref on stdin.
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-push: gitleaks not found, push blocked. Install it (see README.md)." >&2
+    exit 1
+fi
+
+remote="$1"
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    # An all-zero local sha means the ref is being deleted: nothing to scan.
+    case "$local_sha" in
+        *[!0]*) ;;
+        *) continue ;;
+    esac
+
+    # Every commit reachable from this ref that the remote does not already have.
+    range="$local_sha --not --remotes=$remote"
+
+    # gitleaks can report success when git log fails, so check the range first.
+    if ! git rev-list $range >/dev/null; then
+        echo "pre-push: cannot list the commits for $local_ref, push blocked." >&2
+        exit 1
+    fi
+
+    # --diff-merges also scans changes made while resolving a merge.
+    gitleaks git --redact --verbose --no-banner \
+        --log-opts="--diff-merges=first-parent $range" . || status=1
+done
+
+if [ "$status" -ne 0 ]; then
+    echo "pre-push: gitleaks failed, push blocked." >&2
+fi
+exit "$status"
