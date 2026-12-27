@@ -68,23 +68,16 @@ const ITEMS: Item[] = [
     "Phones use stage tabs instead of the pipeline header",
     [link("07 Pipeline", "mockups/07-pipeline.html")],
   ),
-  story(
-    "Write the MVP specs",
-    "design",
-    "in_progress",
-    "Drafted, proposed items awaiting review",
-    [link("spec.md", "spec.md"), link("specs/", "specs/")],
-  ),
+  story("Write the MVP specs", "design", "done", "", [
+    link("spec.md", "spec.md"),
+    link("specs/", "specs/"),
+  ]),
   story("Write the MVP build plan", "build", "done", "Approved", [
     link("plans/mvp.md", "plans/mvp.md"),
   ]),
-  story(
-    "MVP UI mockups",
-    "design",
-    "in_progress",
-    "Screens 01 to 05 not yet restyled to match 07",
-    [link("mockups/", "mockups/README.md")],
-  ),
+  story("MVP UI mockups", "design", "done", "07 is the chosen design", [
+    link("mockups/", "mockups/README.md"),
+  ]),
   story(
     "Secret scanning before push (gitleaks)",
     "build",
@@ -95,16 +88,11 @@ const ITEMS: Item[] = [
   story(
     "Set up npm run check, check:quick, format and CI",
     "build",
-    "in_progress",
-    "Checks pass locally; CI has not run yet",
+    "done",
+    "Passes locally and in CI",
     [link("STANDARDS.md", "STANDARDS.md#npm-run-check")],
   ),
-  story(
-    "Build the MVP website",
-    "build",
-    "in_progress",
-    "Awaiting review and merge",
-  ),
+  story("Build the MVP website", "build", "done", "Merged to main"),
   story(
     "Check AI reading accuracy",
     "test",
@@ -115,21 +103,57 @@ const ITEMS: Item[] = [
   story(
     "Test on devices",
     "test",
-    "in_progress",
-    "iOS Safari and Android Chrome not yet tried on real devices",
+    "done",
+    "Tested on phones, and the published site checked",
   ),
-  story(
-    "Publish to GitHub Pages",
-    "deploy",
-    "in_progress",
-    "Needs the merge to main and Pages turned on",
-  ),
+  story("Publish to GitHub Pages", "deploy", "done", "Live on GitHub Pages", [
+    link(
+      "dvitter.github.io/aisdlc-kanban",
+      "https://dvitter.github.io/aisdlc-kanban/",
+    ),
+  ]),
   {
     ...story(
       "ESLint 9 is no longer supported",
       "build",
       "blocked",
       "The accessibility lint plugin does not support ESLint 10 yet",
+    ),
+    kind: "issue",
+  },
+  {
+    ...story(
+      "API key storage is shared with other Pages sites",
+      "deploy",
+      "not_started",
+      "A custom domain would avoid it",
+    ),
+    kind: "issue",
+  },
+  {
+    ...story(
+      "Key dialog tab order runs bottom to top on phones",
+      "test",
+      "not_started",
+      "The buttons are shown in reverse order",
+    ),
+    kind: "issue",
+  },
+  {
+    ...story(
+      "Recent URL arrow may open the phone keyboard",
+      "test",
+      "not_started",
+      "Check on real devices",
+    ),
+    kind: "issue",
+  },
+  {
+    ...story(
+      "Closing the key dialog can move focus to the header",
+      "test",
+      "not_started",
+      "When opened from an error message",
     ),
     kind: "issue",
   },

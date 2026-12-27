@@ -11,18 +11,22 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | Set coding standards and review policy | Plan | Done | [STANDARDS.md](STANDARDS.md), [REVIEW.md](REVIEW.md); language conventions still TBD |
 | Set branding guidelines | Design | Done | [BRANDING.md](BRANDING.md): colors, stage colors and icons, dark mode by default; logo still TBD |
 | Choose the desktop board design | Design | Done | [07 Pipeline](mockups/07-pipeline.html); phones use stage tabs instead of the pipeline header |
-| Write the MVP specs | Design | In progress | [spec.md](spec.md) and [specs/](specs/); drafted, proposed items awaiting review |
+| Write the MVP specs | Design | Done | [spec.md](spec.md) and [specs/](specs/) |
 | Write the MVP build plan | Build | Done | [plans/mvp.md](plans/mvp.md); approved |
-| MVP UI mockups | Design | In progress | [mockups/](mockups/README.md); screens 01 to 05 not yet restyled to match 07 |
+| MVP UI mockups | Design | Done | [mockups/](mockups/README.md); 07 is the chosen design, 01 to 05 show behavior and layout |
 | Secret scanning before push (gitleaks) | Build | Done | `.githooks/pre-push`; enable in each clone, see [README](../README.md#secret-scanning) |
-| Set up `npm run check`, `check:quick`, `format` and CI | Build | In progress | See [STANDARDS.md](STANDARDS.md#npm-run-check); checks pass locally, CI has not run because nothing is pushed |
-| Build the MVP website | Build | In progress | Plan steps 1 to 7 built in `/src/web` on local branches; a person still has to review and merge them |
+| Set up `npm run check`, `check:quick`, `format` and CI | Build | Done | See [STANDARDS.md](STANDARDS.md#npm-run-check); passes locally and in CI |
+| Build the MVP website | Build | Done | React app in `/src/web`, merged to `main` |
 | Check AI reading accuracy | Test | Done | 20 of 20 [trial](tests/accuracy/run.ts) runs passed, median 4.7s on this file, slowest 10.5s; one real load in the built app took 7.5s |
-| Test on devices | Test | In progress | `ui-check` and `reviewer` findings fixed; iOS Safari and Android Chrome not yet tried on real devices |
-| Publish to GitHub Pages | Deploy | In progress | Workflow and security policy ready; needs the merge to `main` and Pages set to deploy from GitHub Actions |
+| Test on devices | Test | Done | `ui-check` and `reviewer` findings fixed; tested on phones, and the published site checked |
+| Publish to GitHub Pages | Deploy | Done | Live at [dvitter.github.io/aisdlc-kanban](https://dvitter.github.io/aisdlc-kanban/) |
 
 ## Issues
 
 | Issue | Stage | State | Notes |
 | --- | --- | --- | --- |
 | ESLint 9 is no longer supported | Build | Blocked | `eslint-plugin-jsx-a11y` does not support ESLint 10 yet; TypeScript is also held at 6 for `typescript-eslint` |
+| API key storage is shared with other Pages sites | Deploy | Not started | Any site under `dvitter.github.io` can read local storage; a custom domain would avoid it |
+| Key dialog tab order runs bottom to top on phones | Test | Not started | The buttons are shown in reverse order under 640px |
+| Recent URL arrow may open the phone keyboard | Test | Not started | It focuses the URL field; check on real devices |
+| Closing the key dialog can move focus to the header | Test | Not started | When opened from an error message |

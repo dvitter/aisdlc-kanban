@@ -151,7 +151,8 @@ test("remembers light mode from the first paint", async ({ page }) => {
 test("card details open and close with the keyboard", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "View sample board" }).click();
-  const card = page.getByRole("button", { name: /Write the MVP specs/ });
+  // Any card will do: which ones are on the sample board changes.
+  const card = page.getByRole("region").getByRole("button").first();
   await card.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
