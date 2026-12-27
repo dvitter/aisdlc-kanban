@@ -1,0 +1,15 @@
+# Status
+
+Current progress and issues. Every item states which AI SDLC stage it is in: **Plan, Design, Build, Test, Deploy or Monitor**.
+
+## Items
+
+| Item | Stage | State | Notes |
+| --- | --- | --- | --- |
+| Define the MVP | Plan | Not started | [plans/mvp.md](plans/mvp.md) |
+
+## Issues
+
+| Issue | Stage | State | Notes |
+| --- | --- | --- | --- |
+| None yet | | | |

@@ -21,8 +21,7 @@ This skill helps you create a new repository for AI Software Development Life Cy
    /docs
    /docs/plans
    /docs/specs
-   /build
-   /tests
+   /docs/tests
    ```
 3. Create the following files with initial content:
   - /docs/spec.md - the central spec file. The details for each area of the project will be contained in sub-files under /docs/specs, so note that in this file, and as the project grows create new files in /docs/specs and update /docs/spec.md.
@@ -34,7 +33,7 @@ This skill helps you create a new repository for AI Software Development Life Cy
   - /docs/REVIEW.md - the review file. This file will contain guidance on how to perform code reviews and what to look for when reviewing code. This file will be updated as the project progresses and new best practices are identified.
   - /docs/mockups - the mockups folder. This folder will contain any mockups or wireframes created for the project. These files will be used to guide the design and development of the project.
 
-4. Under /docs/specs create a file called mvp.md. This file will contain the details of the minimum viable product (MVP) for the project. It will outline the core features and functionality that need to be implemented in order to have a working version of the project.
+4. Under /docs/plans create a file called mvp.md. This file will contain the details of the minimum viable product (MVP) for the project. It will outline the core features and functionality that need to be implemented in order to have a working version of the project.
 
 5. Create the AGENTS.md file in the root folder. This file should describe where all of the content under /docs is coming from and how it is being generated. It should also describe the agents that are being used to generate the content and how they are being used. This file will be updated as new agents are added or existing agents are modified. It must also include these rules:
    - Intent files go in /docs/plans.
@@ -72,4 +71,4 @@ This skill helps you create a new repository for AI Software Development Life Cy
 9. Finish by telling the user:
    - The repo has been set up. List what was created and anything they skipped.
    - They should commit their changes and push them to their repo.
-   - Their next step is to start with the MVP plan in /docs/specs/mvp.md and use it to create their initial intent file in /docs/plans. All intent files go in that folder.
+   - Their next step is to start with the MVP plan in /docs/plans/mvp.md and use it to create their initial intent file in /docs/plans. All intent files go in that folder.

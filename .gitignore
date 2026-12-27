@@ -1,0 +1,25 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Logs and temporary files
+*.log
+tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Node, React and TypeScript
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Playwright
+.playwright-mcp/
+playwright-report/
+test-results/
