@@ -90,7 +90,7 @@ const ITEMS: Item[] = [
     "build",
     "done",
     ".githooks/pre-push; enable in each clone",
-    [link("README", "../README.md#setup")],
+    [link("README", "../README.md#secret-scanning")],
   ),
   story(
     "Set up npm run check, check:quick, format and CI",

@@ -14,7 +14,7 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | Write the MVP specs | Design | In progress | [spec.md](spec.md) and [specs/](specs/); drafted, proposed items awaiting review |
 | Write the MVP build plan | Build | Done | [plans/mvp.md](plans/mvp.md); approved |
 | MVP UI mockups | Design | In progress | [mockups/](mockups/README.md); screens 01 to 05 not yet restyled to match 07 |
-| Secret scanning before push (gitleaks) | Build | Done | `.githooks/pre-push`; enable in each clone, see [README](../README.md#setup) |
+| Secret scanning before push (gitleaks) | Build | Done | `.githooks/pre-push`; enable in each clone, see [README](../README.md#secret-scanning) |
 | Set up `npm run check`, `check:quick`, `format` and CI | Build | In progress | See [STANDARDS.md](STANDARDS.md#npm-run-check); checks pass locally, CI has not run because nothing is pushed |
 | Build the MVP website | Build | In progress | Plan steps 1 to 7 built in `/src/web` on local branches; a person still has to review and merge them |
 | Check AI reading accuracy | Test | Done | 20 of 20 [trial](tests/accuracy/run.ts) runs passed, median 4.7s on this file, slowest 10.5s; one real load in the built app took 7.5s |
