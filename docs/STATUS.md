@@ -11,6 +11,8 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | Set coding standards and review policy | Plan | Done | [STANDARDS.md](STANDARDS.md), [REVIEW.md](REVIEW.md); language conventions still TBD |
 | Set branding guidelines | Design | Done | [BRANDING.md](BRANDING.md): colors, stage colors and icons, dark mode by default; logo still TBD |
 | Choose the desktop board design | Design | Done | [07 Pipeline](mockups/07-pipeline.html); phones use stage tabs instead of the pipeline header |
+| Write the MVP specs | Design | In progress | [spec.md](spec.md) and [specs/](specs/); drafted, proposed items awaiting review |
+| Write the MVP build plan | Build | In progress | [plans/mvp.md](plans/mvp.md); drafted, awaiting review |
 | MVP UI mockups | Design | In progress | [mockups/](mockups/README.md); screens 01 to 05 not yet restyled to match 07 |
 | Secret scanning before push (gitleaks) | Build | Done | `.githooks/pre-push`; enable in each clone, see [README](../README.md#setup) |
 | Set up `npm run check`, `check:quick`, `format` and CI | Build | Not started | See [STANDARDS.md](STANDARDS.md#npm-run-check); add `npm run check` to AGENTS.md once it works |

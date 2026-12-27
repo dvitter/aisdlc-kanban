@@ -8,12 +8,13 @@ The MVP is a single responsive React website written in TypeScript, with its sou
 | --- | --- |
 | Frontend | React with TypeScript |
 | Styling | Colors defined once as CSS custom properties; system font stack |
-| Icons | Lucide |
+| Icons | Lucide (`lucide-react`) |
 | Backend | None for the MVP |
 | Database | None for the MVP |
 | Browser storage | Local storage (not cookies) for recent repo URLs, saved boards, the API key and the light or dark mode choice |
 | Accounts and sign-in | None for the MVP |
-| AI | Claude API (Claude Haiku 5.5, `claude-haiku-5-5`), called directly from the browser with the user's own key |
+| AI | Claude API (Claude Haiku 5.5, `claude-haiku-5-5`), called directly from the browser with the user's own key, using the official TypeScript SDK (`@anthropic-ai/sdk`) |
+| Data validation | Zod (`zod`), for AI replies, GitHub responses and saved data |
 | External APIs | GitHub REST API (public repos, no sign-in) |
 | Supported browsers | Current Chrome, Edge, Firefox and Safari, including Safari on iOS and Chrome on Android |
 
@@ -22,10 +23,10 @@ The MVP is a single responsive React website written in TypeScript, with its sou
 | Area | Technology |
 | --- | --- |
 | Build | Vite, with npm as the package manager |
-| Unit tests | Vitest, with at least 80% coverage |
+| Unit and component tests | Vitest with React Testing Library and jsdom; at least 80% coverage (`@vitest/coverage-v8`) |
 | End-to-end tests | Playwright |
 | Browser checks by agents | Playwright MCP (`.mcp.json`) |
-| Code checks | Prettier, ESLint (including the `complexity` rule, maximum 15) and `tsc` |
+| Code checks | Prettier, ESLint (`typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y` and the `complexity` rule, maximum 15) and `tsc` |
 | Secret scanning | gitleaks, in a `pre-push` hook and in `npm run check` |
 | CI/CD | GitHub Actions, running `npm run check:quick` |
 | Hosting | GitHub Pages |
