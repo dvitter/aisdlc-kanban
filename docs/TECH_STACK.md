@@ -1,16 +1,33 @@
 # Tech Stack
 
-The MVP is a single React website written in TypeScript.
+The MVP is a single responsive React website written in TypeScript, with its source in `/src/web`. It runs entirely in the browser.
+
+## Application
 
 | Area | Technology |
 | --- | --- |
 | Frontend | React with TypeScript |
-| Backend | None for the MVP |
-| Database | None for the MVP; browser local storage |
-| AI | Claude API (Claude Haiku 5.5, `claude-haiku-5-5`), called from the browser with the user's own key |
-| External APIs | GitHub REST API (public repos, no sign-in) |
-| Cloud | GitHub Pages for hosting |
-| Testing | Playwright MCP (`.mcp.json`); Vitest for unit tests, Playwright for end-to-end tests |
-| CI/CD | GitHub Actions (see [STANDARDS.md](STANDARDS.md#ci-github-actions)) |
-| Build | Vite, with npm as the package manager |
+| Styling | Colors defined once as CSS custom properties; system font stack |
 | Icons | Lucide |
+| Backend | None for the MVP |
+| Database | None for the MVP |
+| Browser storage | Local storage (not cookies) for recent repo URLs, saved boards, the API key and the light or dark mode choice |
+| Accounts and sign-in | None for the MVP |
+| AI | Claude API (Claude Haiku 5.5, `claude-haiku-5-5`), called directly from the browser with the user's own key |
+| External APIs | GitHub REST API (public repos, no sign-in) |
+| Supported browsers | Current Chrome, Edge, Firefox and Safari, including Safari on iOS and Chrome on Android |
+
+## Build, test and deploy
+
+| Area | Technology |
+| --- | --- |
+| Build | Vite, with npm as the package manager |
+| Unit tests | Vitest, with at least 80% coverage |
+| End-to-end tests | Playwright |
+| Browser checks by agents | Playwright MCP (`.mcp.json`) |
+| Code checks | Prettier, ESLint (including the `complexity` rule, maximum 15) and `tsc` |
+| Secret scanning | gitleaks, in a `pre-push` hook and in `npm run check` |
+| CI/CD | GitHub Actions, running `npm run check:quick` |
+| Hosting | GitHub Pages |
+
+See [STANDARDS.md](STANDARDS.md#npm-run-check) for the checks, [BRANDING.md](BRANDING.md) for styling and the [MVP intent](intents/mvp.md) for behavior.

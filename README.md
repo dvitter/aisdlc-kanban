@@ -1,4 +1,49 @@
-# aisdlc-kanban
+# AI-SDLC Kanban
+
+A website that shows where a project's work stands across the AI SDLC stages. Point it at a public GitHub repo and it reads the repo's `STATUS.md` and lays out each story and issue on a Kanban board. It works in desktop and mobile browsers.
+
+**Status:** the MVP is defined, mockups are in progress, and the app is not built yet. See [STATUS.md](docs/STATUS.md).
+
+![Mockup of the desktop board](docs/mockups/07-pipeline.png)
+
+*Design mockup of the desktop board.*
+
+## MVP overview
+
+### How it works
+1. Enter a GitHub repo URL, or pick one of the last 10 you used, and select Update.
+2. The app looks for `docs/STATUS.md`, then `STATUS.md` in the root, then anywhere else in the repo.
+3. Claude (Haiku 5.5) reads the file, in any format.
+4. The stories and issues appear as cards on the board.
+
+### The board
+- Six columns: Plan, Design, Build, Test, Deploy and Monitor, under a pipeline header with a card count for each stage.
+- Items that are done move to a Completed column, which is hidden until you show it.
+- Each card shows its title and state, and marks issues and blocked work. Tap a card for its stage, notes and links.
+- On phones, stage tabs replace the pipeline header. Swipe between stages and scroll through cards.
+- Dark mode by default, with a light mode. Your choice is remembered.
+- The last board is saved in the browser and shown when you return, with the time it was loaded.
+
+### What you need
+- A public GitHub repo with a `STATUS.md` file.
+- Your own Claude API key. Without one, a first visit shows a sample board.
+
+### Your data
+There is no backend or account. Recent URLs, saved boards and your API key stay in your browser's local storage. The key is sent only to the Claude API, along with the contents of the `STATUS.md` being read, and you can remove it at any time.
+
+### Not in the MVP
+Editing stories, private repos, user accounts and a backend.
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [MVP intent](docs/intents/mvp.md) | What the MVP does and when it is done |
+| [Mockups](docs/mockups/README.md) | Screen designs |
+| [Tech stack](docs/TECH_STACK.md) | Technologies used |
+| [Standards](docs/STANDARDS.md) | Coding standards and checks |
+| [Branding](docs/BRANDING.md) | Colors, typography and layout |
+| [Status](docs/STATUS.md) | Progress and issues by stage |
 
 ## Setup
 

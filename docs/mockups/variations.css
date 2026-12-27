@@ -1,0 +1,44 @@
+/* Desktop board variations. Stage colors are new; BRANDING.md does not define them. */
+.plan{--c:#A78BFA}.design{--c:#F472B6}.build{--c:#60A5FA}.test{--c:#FBBF24}.deploy{--c:#34D399}.monitor{--c:#22D3EE}
+.name{display:flex;gap:8px;align-items:center}
+.note{font-size:.875rem;color:var(--muted);margin-top:8px}
+
+.v6 .spread{display:flex;gap:4px;margin:0 24px 16px}
+.v6 .spread div{background:var(--c);color:#0F172A;font-weight:600;font-size:.875rem;padding:6px 12px;border-radius:6px}
+.v6 .col{border:0;background:color-mix(in srgb,var(--c) 9%,var(--bg));border-top:4px solid var(--c)}
+.v6 .col h2{padding-top:8px}.v6 .col h2 svg{color:var(--c)}
+.v6 .card{border-left:4px solid var(--c)}
+.v6 .card.blocked{background:color-mix(in srgb,#FBBF24 12%,var(--surface));color:var(--text)}
+
+.v7 .pipe{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0 24px 12px}
+.v7 .pipe li{height:72px;display:flex;align-items:center;gap:10px;padding:0 20px 0 28px;background:var(--c);color:#0F172A;font-weight:600;font-size:1.25rem;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+.v7 .pipe li:first-child{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);padding-left:16px}
+.v7 .pipe b{margin-left:auto;font-size:1.875rem}
+.v7 .col{border:0;border-radius:0;padding:4px 6px;border-left:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.v7 .card{border-color:color-mix(in srgb,var(--c) 45%,var(--divider));padding:16px 12px}
+
+.v8 .layout{display:flex;min-height:831px}
+.v8 aside{width:240px;flex:none;background:var(--surface);border-right:1px solid var(--divider);padding:20px 16px}
+.v8 aside h2{font-size:1rem;margin-bottom:8px}.v8 aside ul{list-style:none;margin-bottom:32px}
+.v8 aside li{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:6px;font-size:.875rem}
+.v8 aside li.sel{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary);font-weight:600}
+.v8 aside dl{grid-template-columns:1fr auto;align-items:baseline}.v8 aside dd{font-size:1.875rem;font-weight:600;line-height:1.25}
+.v8 .content{flex:1;min-width:0}.bad{color:var(--danger)}
+.v8 .attention{margin:0 24px 16px;border:1px solid var(--warning);border-radius:8px;padding:12px;background:color-mix(in srgb,var(--warning) 8%,var(--bg))}
+.v8 .attention h2{display:flex;gap:8px;align-items:center;font-size:1rem;color:var(--warning);margin-bottom:8px}
+.v8 .attention>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.v8 .attention article{background:var(--surface);border-radius:6px;padding:10px 12px;font-size:.875rem}
+.v8 .board{gap:8px}.v8 .col{min-height:500px}.v8 .card{font-size:.875rem;padding:10px}
+.v8 .card.blocked{color:var(--text);border-color:var(--warning)}
+
+.v9 .board{margin:0 24px 24px;padding:0;gap:0;background:#14332E;border:10px solid #7C5A3A;border-radius:8px;min-height:720px}
+.v9 .col{border:0;border-radius:0;padding:12px 14px;border-right:2px solid rgba(241,245,249,.25)}
+.v9 .col:last-child{border:0}
+.v9 .col h2{font-size:1.5rem;color:#F1F5F9;border-bottom:2px solid rgba(241,245,249,.25);margin-bottom:20px;padding-bottom:8px}
+.v9 .count{color:#CBD5E1}
+.plan .card{--paper:#DDD0FF}.design .card{--paper:#FBCFE8}.build .card{--paper:#BFDBFE}.test .card{--paper:#FDE68A}.deploy .card{--paper:#BBF7D0}.monitor .card{--paper:#A5F3FC}
+.v9 .card{position:relative;background:var(--paper);color:#0F172A;border:0;border-radius:2px;min-height:132px;margin-bottom:22px;padding:20px 12px 12px;box-shadow:3px 6px 10px rgba(2,6,23,.45);transform:rotate(-1.5deg);display:flex;flex-direction:column}
+.v9 .card:nth-of-type(even){transform:rotate(1.5deg)}
+.v9 .card::before{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#DC2626;box-shadow:1px 2px 3px rgba(2,6,23,.5)}
+.v9 .note{color:#334155}.v9 .meta{margin-top:auto;padding-top:8px;color:#334155}
+.v9 .meta .blocked{color:#7C2D12;font-weight:600}.v9 .meta .issue{color:#991B1B;font-weight:600}

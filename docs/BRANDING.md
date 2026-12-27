@@ -31,7 +31,7 @@ TBD. Until there is one, show the product name as text in the header.
 
 - Define colors once as CSS custom properties and use those in components, not raw hex values.
 - Never use color as the only signal; pair it with text or an icon.
-- Support light and dark mode. Follow the device setting by default, let the user switch, and remember the choice.
+- Support light and dark mode. Start in dark mode, whatever the device setting, let the user switch, and remember the choice between sessions.
 
 ### Dark mode
 
@@ -50,6 +50,30 @@ TBD. Until there is one, show the product name as text in the header.
 | Danger | `#F87171` |
 
 Text on a primary button is `#0F172A` in dark mode.
+
+### Stage colors
+
+| Stage | Hex | Lucide icon |
+| --- | --- | --- |
+| Plan | `#A78BFA` | `calendar` |
+| Design | `#F472B6` | `pen-tool` |
+| Build | `#60A5FA` | `code` |
+| Test | `#FBBF24` | `flask-conical` |
+| Deploy | `#34D399` | `arrow-up-from-line` |
+| Monitor | `#22D3EE` | `activity` |
+| Completed | `#94A3B8` | `check` |
+
+- Stage colors are the same in light and dark mode. Text and icons on a stage color are `#0F172A`.
+- Use them only to identify stages. Always show the stage name too.
+
+## Board
+The chosen design is [mockup 07](mockups/07-pipeline.html).
+
+- **Pipeline header:** one arrow-shaped segment per stage, filled with the stage color and joined left to right. Each shows the stage icon, name and card count, with the name at 20px and the count at 30px. It replaces column headings; each column still has an accessible name.
+- **Columns:** no box or fill. A dashed line in the stage color, at reduced strength, runs down the left side.
+- **Cards:** Surface background with a thin border tinted with the stage color.
+- **Blocked cards:** the title uses the Warning color, with the Blocked icon and label below it and a preview of the notes, up to 2 lines.
+- **Issues:** an outlined "Issue" label with an icon, in the Danger color.
 
 ## Typography
 - **Font:** the system font stack (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
@@ -71,6 +95,7 @@ Design for the smallest screen first, then add space and columns as the screen g
 - Corner radius: 6px for controls, 8px for cards and dialogs.
 - The page itself never scrolls sideways. A wide area such as a board scrolls within its own container.
 - On phones, a board shows one column at a time, with part of the next visible, and swipes between columns.
+- On phones, stage tabs with counts replace the pipeline header. The selected tab is underlined in its stage color, and each column shows its stage name.
 
 ## Mobile and touch
 - Touch targets are at least 44 by 44px.
