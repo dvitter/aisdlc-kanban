@@ -220,6 +220,9 @@ describe("without a key", () => {
       await screen.findByRole("button", { name: "Replace the key" }),
     );
     expect(screen.getByRole("dialog")).toHaveTextContent("A key is saved");
+
+    await user.type(screen.getByLabelText("Your key"), "other{Enter}");
+    expect(screen.getByRole("button", { name: "API key" })).toHaveFocus();
   });
 });
 

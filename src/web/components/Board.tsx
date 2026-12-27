@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import {
   BOARD_STAGES,
   COLUMN_NAMES,
@@ -29,6 +29,8 @@ export function Board({ board }: { board: BoardData }) {
   const [showCompleted, setShowCompleted] = useState(false);
   const [open, setOpen] = useState<BoardItem | null>(null);
 
+  const id = useId();
+  const columnId = (column: ColumnId) => `${id}-${column}`;
   const grouped = groupItems(board.items);
   const columns: ColumnId[] = showCompleted
     ? [...BOARD_STAGES, "completed"]
@@ -63,6 +65,7 @@ export function Board({ board }: { board: BoardData }) {
         counts={counts}
         selected={selected}
         onSelect={select}
+        columnId={columnId}
       />
       <div className="board-scroller" ref={scroller} onScroll={onScroll}>
         {/* Screen readers get the same names and counts from the columns. */}
@@ -82,6 +85,7 @@ export function Board({ board }: { board: BoardData }) {
           {columns.map((column) => (
             <section
               key={column}
+              id={columnId(column)}
               data-column={column}
               className="column"
               style={stageColor(column)}
@@ -99,11 +103,7 @@ export function Board({ board }: { board: BoardData }) {
         </div>
       </div>
       {open && (
-        <CardDialog
-          item={open}
-          fileUrl={board.fileUrl}
-          onClose={() => setOpen(null)}
-        />
+        <CardDialog item={open} source={board} onClose={() => setOpen(null)} />
       )}
     </div>
   );

@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { useId, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 
 type Props = {
   value: string;
@@ -12,6 +12,7 @@ export function UrlCombobox({ value, options, onChange, onPick }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const id = useId();
+  const field = useRef<HTMLInputElement>(null);
   const listId = `${id}-list`;
   const expanded = open && options.length > 0;
 
@@ -54,6 +55,7 @@ export function UrlCombobox({ value, options, onChange, onPick }: Props) {
         GitHub repo URL
       </label>
       <input
+        ref={field}
         id={id}
         role="combobox"
         aria-expanded={expanded}
@@ -82,8 +84,13 @@ export function UrlCombobox({ value, options, onChange, onPick }: Props) {
         disabled={options.length === 0}
         // Keeps focus in the field, so the list does not close first.
         onMouseDown={(event) => event.preventDefault()}
-        onClick={() => (expanded ? close() : setOpen(true))}
-        onBlur={close}
+        // Safari does not focus clicked buttons, so the field takes focus and
+        // closes the list when it loses it.
+        onClick={() => {
+          field.current?.focus();
+          if (expanded) close();
+          else setOpen(true);
+        }}
       >
         <ChevronDown aria-hidden="true" />
       </button>

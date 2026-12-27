@@ -112,7 +112,7 @@ svg {
 
 .header h1 {
   flex: 1;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   white-space: nowrap;
 }
 
@@ -508,8 +508,7 @@ main {
 
 .dialog-actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex-direction: column-reverse;
   gap: 8px;
   margin-top: 20px;
 }
@@ -526,25 +525,18 @@ main {
 
 @media (min-width: 640px) {
   .header {
-    flex-wrap: nowrap;
-    gap: 16px;
+    gap: 8px 16px;
     padding: max(12px, env(safe-area-inset-top)) 24px 12px;
   }
 
-  .header h1 {
-    flex: none;
-    font-size: 1.25rem;
-  }
-
   .urlbar {
-    flex: 1;
     flex-direction: row;
-    order: 0;
-    max-width: 720px;
   }
 
-  .header-actions {
-    margin-left: auto;
+  .dialog-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .message {
@@ -623,10 +615,32 @@ main {
   .pipeline b {
     margin-left: auto;
     font-size: 1.875rem;
+    font-weight: 600;
   }
 
   .column-name {
     display: none;
+  }
+}
+
+/* The URL field shares the title's row only where it has room to be read. */
+@media (min-width: 1024px) {
+  .header {
+    flex-wrap: nowrap;
+  }
+
+  .header h1 {
+    flex: none;
+  }
+
+  .urlbar {
+    flex: 1;
+    order: 0;
+    max-width: 720px;
+  }
+
+  .header-actions {
+    margin-left: auto;
   }
 }
 

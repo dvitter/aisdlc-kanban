@@ -27,6 +27,7 @@ function board(overrides: Partial<BoardData> = {}): BoardData {
         notes: "Waiting on a decision",
         links: [
           { label: "Guide", target: "guide.md" },
+          { label: "Guide", target: "guide.md" },
           { label: "Bad", target: "javascript:alert(1)" },
         ],
       }),
@@ -190,6 +191,18 @@ describe("item helpers", () => {
     ["mailto:a@example.com", null],
     ["http://[", null],
   ])("resolves the link %s", (target, expected) => {
-    expect(safeLink(target, FILE)).toBe(expected);
+    expect(safeLink(target, { fileUrl: FILE, path: "docs/STATUS.md" })).toBe(
+      expected,
+    );
+  });
+
+  test("finds the repo root when the branch name has a slash", () => {
+    const file = {
+      fileUrl: "https://github.com/o/r/blob/release/v1/docs/STATUS.md",
+      path: "docs/STATUS.md",
+    };
+    expect(safeLink("/src/app.ts", file)).toBe(
+      "https://github.com/o/r/blob/release/v1/src/app.ts",
+    );
   });
 });

@@ -2,6 +2,8 @@ import { KeyRound, Moon, RefreshCw, Sun } from "lucide-react";
 import type { Theme } from "../storage/appStorage.ts";
 import { UrlCombobox } from "./UrlCombobox.tsx";
 
+export const KEY_BUTTON_ID = "key-button";
+
 type Props = {
   url: string;
   recent: string[];
@@ -39,6 +41,7 @@ export function Header(props: Props) {
       </form>
       <div className="header-actions">
         <button
+          id={KEY_BUTTON_ID}
           type="button"
           className="button icon-button"
           aria-label="API key"

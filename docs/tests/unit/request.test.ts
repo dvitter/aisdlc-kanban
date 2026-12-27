@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, test, vi } from "vitest";
 import { readStatusFile } from "../../../src/web/ai/request.ts";
-import { claudeError, claudeItems, claudeReply, item } from "./fakes.ts";
+import { claudeError, claudeItems, claudeReply, item, json } from "./fakes.ts";
 
 const KEY = "test-key";
 
@@ -64,6 +64,21 @@ describe("readStatusFile", () => {
       });
     },
   );
+
+  test("does not wait and retry when Claude is rate limited", async () => {
+    const fetch = stubFetch(() =>
+      json(
+        { type: "error", error: { type: "rate_limit_error", message: "Slow" } },
+        429,
+        { "retry-after": "60" },
+      ),
+    );
+    await expect(readStatusFile("x", KEY)).rejects.toMatchObject({
+      problem: "service",
+      message: "Slow",
+    });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
 
   test("reports a failed connection", async () => {
     stubFetch(() => Promise.reject(new TypeError("offline")));

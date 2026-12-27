@@ -2,7 +2,7 @@ import { LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Progress } from "./board/loadBoard.ts";
 import { Board } from "./components/Board.tsx";
-import { Header } from "./components/Header.tsx";
+import { Header, KEY_BUTTON_ID } from "./components/Header.tsx";
 import { KeyDialog } from "./components/KeyDialog.tsx";
 import { Message } from "./components/Message.tsx";
 import { useBoard } from "./components/useBoard.ts";
@@ -30,6 +30,12 @@ export function App() {
     storage.saveTheme(next);
   }
 
+  function openKeyFromMessage() {
+    // Saving removes the message, so the dialog returns focus to the header.
+    document.getElementById(KEY_BUTTON_ID)?.focus();
+    view.openKey();
+  }
+
   return (
     <div className="app">
       <Header
@@ -52,7 +58,11 @@ export function App() {
           <Message tone="error" title={view.failure.title}>
             <p>{view.failure.detail}</p>
             {view.failure.keyAction && (
-              <button type="button" className="button" onClick={view.openKey}>
+              <button
+                type="button"
+                className="button"
+                onClick={openKeyFromMessage}
+              >
                 {view.failure.keyAction}
               </button>
             )}

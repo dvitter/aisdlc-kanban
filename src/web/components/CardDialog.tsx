@@ -1,19 +1,25 @@
 import type { Item } from "../ai/items.ts";
 import { stageName } from "../board/columns.ts";
 import { safeLink } from "../board/links.ts";
+import type { Board } from "../board/types.ts";
 import { Dialog } from "./Dialog.tsx";
 import { StateTag } from "./ItemTags.tsx";
 
-type Props = { item: Item; fileUrl: string; onClose: () => void };
+type Source = Pick<Board, "fileUrl" | "path">;
+type Props = { item: Item; source: Source; onClose: () => void };
 
-function Links({ item, fileUrl }: { item: Item; fileUrl: string }) {
-  if (item.links.length === 0) return "None";
+function Links({ item, source }: { item: Item; source: Source }) {
+  // The same link can be listed twice.
+  const links = new Map(
+    item.links.map((link) => [`${link.label} ${link.target}`, link]),
+  );
+  if (links.size === 0) return "None";
   return (
     <ul className="links">
-      {item.links.map(({ label, target }) => {
-        const url = safeLink(target, fileUrl);
+      {Array.from(links, ([key, { label, target }]) => {
+        const url = safeLink(target, source);
         return (
-          <li key={`${label} ${target}`}>
+          <li key={key}>
             {url ? (
               <a href={url} target="_blank" rel="noopener noreferrer">
                 {label || target}
@@ -28,7 +34,7 @@ function Links({ item, fileUrl }: { item: Item; fileUrl: string }) {
   );
 }
 
-export function CardDialog({ item, fileUrl, onClose }: Props) {
+export function CardDialog({ item, source, onClose }: Props) {
   return (
     <Dialog title={item.title} onClose={onClose}>
       <dl className="details">
@@ -44,7 +50,7 @@ export function CardDialog({ item, fileUrl, onClose }: Props) {
         <dd>{item.notes || "None"}</dd>
         <dt>Links</dt>
         <dd>
-          <Links item={item} fileUrl={fileUrl} />
+          <Links item={item} source={source} />
         </dd>
       </dl>
     </Dialog>

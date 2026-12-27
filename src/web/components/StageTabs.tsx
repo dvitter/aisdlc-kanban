@@ -7,11 +7,14 @@ type Props = {
   counts: Record<ColumnId, number>;
   selected: ColumnId;
   onSelect: (column: ColumnId) => void;
+  /** The id of the column a tab shows. */
+  columnId: (column: ColumnId) => string;
 };
 
 const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
 
-export function StageTabs({ columns, counts, selected, onSelect }: Props) {
+export function StageTabs(props: Props) {
+  const { columns, counts, selected, onSelect, columnId } = props;
   const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,6 +45,7 @@ export function StageTabs({ columns, counts, selected, onSelect }: Props) {
           className="tab"
           style={stageColor(column)}
           aria-selected={column === selected}
+          aria-controls={columnId(column)}
           tabIndex={column === selected ? 0 : -1}
           onClick={() => onSelect(column)}
           onKeyDown={onKeyDown}

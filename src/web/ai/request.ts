@@ -70,7 +70,8 @@ export async function readStatusFile(
   const client = new Anthropic({
     apiKey,
     baseURL: API_URL,
-    maxRetries: 1,
+    // A retry would wait out the app's timeout and hide what Claude reported.
+    maxRetries: 0,
     // The user's own key, used from their own browser.
     dangerouslyAllowBrowser: true,
   });

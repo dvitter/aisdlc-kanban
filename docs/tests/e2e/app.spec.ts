@@ -13,23 +13,44 @@ const ITEMS = [
   },
 ];
 
-type Replies = { repoStatus?: number; claudeStatus?: number };
+type Replies = {
+  repoStatus?: number;
+  claudeStatus?: number;
+  fileStatus?: number;
+  fileSize?: number;
+  rateLimited?: boolean;
+  stopReason?: string;
+};
 
 async function mockServices(page: Page, replies: Replies = {}) {
-  const { repoStatus = 200, claudeStatus = 200 } = replies;
+  const {
+    repoStatus = 200,
+    claudeStatus = 200,
+    fileStatus = 200,
+    fileSize = 8,
+    rateLimited = false,
+    stopReason = "end_turn",
+  } = replies;
   await page.route("https://api.github.com/**", (route) => {
-    const file = route.request().url().includes("/contents/");
-    return route.fulfill({
-      status: file ? 200 : repoStatus,
-      headers: CORS,
-      json: file
-        ? {
-            type: "file",
-            size: 8,
-            content: Buffer.from("# Status").toString("base64"),
-          }
-        : { default_branch: "main" },
-    });
+    const url = route.request().url();
+    if (rateLimited) {
+      const headers = { ...CORS, "retry-after": "60" };
+      return route.fulfill({ status: 429, headers, json: {} });
+    }
+    let status = repoStatus;
+    let body: object = { default_branch: "main" };
+    if (url.includes("/git/trees/")) {
+      status = 200;
+      body = { tree: [], truncated: false };
+    } else if (url.includes("/contents/")) {
+      status = fileStatus;
+      body = {
+        type: "file",
+        size: fileSize,
+        content: Buffer.from("# Status").toString("base64"),
+      };
+    }
+    return route.fulfill({ status, headers: CORS, json: body });
   });
   await page.route("https://api.anthropic.com/**", (route) =>
     route.fulfill({
@@ -45,7 +66,7 @@ async function mockServices(page: Page, replies: Replies = {}) {
               content: [
                 { type: "text", text: JSON.stringify({ items: ITEMS }) },
               ],
-              stop_reason: "end_turn",
+              stop_reason: stopReason,
               usage: { input_tokens: 1, output_tokens: 1 },
             }
           : { type: "error", error: { type: "api_error", message: "Busy." } },
@@ -80,6 +101,10 @@ for (const [name, replies, text] of [
   ["GitHub failing", { repoStatus: 500 }, "could not be reached"],
   ["a rejected key", { claudeStatus: 401 }, "did not accept the API key"],
   ["Claude's limit", { claudeStatus: 429 }, "Claude reported: Busy."],
+  ["a missing file", { fileStatus: 404 }, "No STATUS.md was found"],
+  ["a large file", { fileSize: 300_000 }, "STATUS.md is too large"],
+  ["GitHub's limit", { rateLimited: true }, "hourly limit is reached"],
+  ["an unusable reply", { stopReason: "refusal" }, "could not be read"],
 ] as const) {
   test(`explains ${name}`, async ({ page }) => {
     await mockServices(page, replies);
@@ -90,6 +115,19 @@ for (const [name, replies, text] of [
     await expect(page.getByRole("alert")).toContainText(text);
   });
 }
+
+test("gives up when nothing answers", async ({ page }) => {
+  await page.clock.install();
+  await page.route("https://api.github.com/**", () => {});
+  await page.goto("./");
+  await page.getByRole("button", { name: "View sample board" }).click();
+  await page.getByRole("button", { name: "Update" }).click();
+  await addKey(page);
+  await expect(page.getByText("Finding STATUS.md")).toBeVisible();
+
+  await page.clock.fastForward(30_000);
+  await expect(page.getByRole("alert")).toContainText("could not be reached");
+});
 
 test("explains a URL that is not a repo", async ({ page }) => {
   await page.goto("./");
@@ -144,4 +182,14 @@ test("tabs and swiping change column on a phone", async ({ page }, info) => {
     window.innerWidth,
   ]);
   expect(widths[0]).toBe(widths[1]);
+});
+
+test("the URL can be read at tablet width", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 900 });
+  await page.goto("./");
+  await page.getByRole("button", { name: "View sample board" }).click();
+  const cut = await page
+    .getByRole("combobox")
+    .evaluate((input) => input.scrollWidth - input.clientWidth);
+  expect(cut).toBeLessThanOrEqual(0);
 });
