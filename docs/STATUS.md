@@ -7,6 +7,7 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | Item | Stage | State | Notes |
 | --- | --- | --- | --- |
 | Define the MVP | Plan | Not started | [plans/mvp.md](plans/mvp.md) |
+| Secret scanning before push (gitleaks) | Build | Done | `.githooks/pre-push`; enable in each clone, see [README](../README.md#setup) |
 
 ## Issues
 

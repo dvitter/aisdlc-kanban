@@ -67,6 +67,11 @@ This skill helps you create a new repository for AI Software Development Life Cy
       ```
       On native Windows (not WSL), use `-- cmd /c npx @playwright/mcp@latest` if the server fails to connect. Tell the user they need Node.js installed, and that they must restart Claude Code and approve the server before using it.
    2. **Tech stack.** Ask what technologies they plan to use (frontend, backend, database, cloud, testing, CI/CD and anything else). Use the answers to populate /docs/TECH_STACK.md and to add the matching entries to .gitignore. Write "TBD" for anything they haven't decided; do not choose for them.
+   3. **gitleaks** Ask if the user wants to set up gitleaks for secret scanning before push. If they say yes, add the following to the README.md file:
+      ```
+      ## Setup
+
+      A `pre-push` hook runs [gitleaks](
 
 9. Finish by telling the user:
    - The repo has been set up. List what was created and anything they skipped.
