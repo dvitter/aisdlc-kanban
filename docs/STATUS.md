@@ -8,6 +8,7 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | --- | --- | --- | --- |
 | Define the MVP | Plan | Not started | [intents/mvp.md](intents/mvp.md) |
 | Secret scanning before push (gitleaks) | Build | Done | `.githooks/pre-push`; enable in each clone, see [README](../README.md#setup) |
+| Set up `npm run check`, `check:quick`, `format` and CI | Build | Not started | See [STANDARDS.md](STANDARDS.md#npm-run-check); add `npm run check` to AGENTS.md once it works |
 
 ## Issues
 
