@@ -3,7 +3,7 @@
 Branding guidelines for this project: a professional React website that works equally well in desktop browsers and on mobile devices.
 
 ## Name
-TBD (the repository is `aisdlc-kanban`)
+AI-SDLC Kanban, for now (the repository is `aisdlc-kanban`)
 
 ## Logo
 TBD. Until there is one, show the product name as text in the header.
@@ -31,7 +31,25 @@ TBD. Until there is one, show the product name as text in the header.
 
 - Define colors once as CSS custom properties and use those in components, not raw hex values.
 - Never use color as the only signal; pair it with text or an icon.
-- Dark mode: TBD.
+- Support light and dark mode. Follow the device setting by default, let the user switch, and remember the choice.
+
+### Dark mode
+
+| Role | Hex |
+| --- | --- |
+| Primary | `#60A5FA` |
+| Primary dark (hover and pressed) | `#93C5FD` |
+| Text | `#F1F5F9` |
+| Muted text | `#CBD5E1` |
+| Background | `#0F172A` |
+| Surface | `#1E293B` |
+| Divider | `#334155` |
+| Control border | `#94A3B8` |
+| Success | `#4ADE80` |
+| Warning | `#FBBF24` |
+| Danger | `#F87171` |
+
+Text on a primary button is `#0F172A` in dark mode.
 
 ## Typography
 - **Font:** the system font stack (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`).
@@ -63,7 +81,7 @@ Design for the smallest screen first, then add space and columns as the screen g
 
 ## Components and icons
 - Use one shared set of React components for buttons, inputs, cards, dialogs and messages.
-- Use one outline icon set (library TBD). Icon-only buttons need an accessible label.
+- Use Lucide icons. Icon-only buttons need an accessible label.
 - One primary button per view or dialog.
 - Every data view has loading, empty and error states.
 
