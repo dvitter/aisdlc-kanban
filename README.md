@@ -26,10 +26,25 @@ A website that shows where a project's work stands across the AI SDLC stages. Po
 
 ### What you need
 - A public GitHub repo with a `STATUS.md` file.
-- Your own Claude API key. Without one, a first visit shows a sample board.
+- Your own [Claude API key](#your-claude-api-key). Without one, a first visit shows a sample board.
 
-### Your data
-There is no backend or account. Recent URLs, saved boards and your API key stay in your browser's local storage. The key is sent only to the Claude API, along with the contents of the `STATUS.md` being read, and you can remove it at any time.
+## Your Claude API key
+
+### Why it is needed
+A `STATUS.md` file can be written in any format, so a large language model (LLM) reads it and picks out the stories and issues to show on the board. The app uses your own Claude API key to ask Claude to do that each time you select Update.
+
+### What happens to your key
+AI-SDLC Kanban has no backend, database or accounts, so **your key is never stored or saved by this project**. When you enter it in the app, it is kept in your own browser's local storage so that you don't have to type it again. It is sent only to the Claude API, and you can remove it at any time with the key button. Anything that can run script on the page could read local storage, so use a key with a spending limit.
+
+Recent URLs and saved boards also stay in your browser. The contents of the `STATUS.md` being read are sent to the Claude API.
+
+### Cost
+The app uses Claude Haiku 5.5 (`claude-haiku-5-5`), a low-cost model. Reading a typical status file costs a fraction of a US cent. See [Claude pricing](https://claude.com/pricing) for current rates.
+
+### Getting a key
+1. Sign in to the [Claude Console](https://platform.claude.com/).
+2. Add credit under [Billing](https://platform.claude.com/settings/billing). API use is billed separately from a Claude Pro subscription, which does not include it.
+3. Create a key under [API keys](https://platform.claude.com/settings/keys), in the same organization as the credit.
 
 ### Not in the MVP
 Editing stories, private repos, user accounts and a backend.
@@ -45,16 +60,39 @@ Editing stories, private repos, user accounts and a backend.
 | [Branding](docs/BRANDING.md) | Colors, typography and layout |
 | [Status](docs/STATUS.md) | Progress and issues by stage |
 
-## Setup
+## Run it locally
 
-You need Node 24 or later.
+You need [Git](https://git-scm.com/), [Node](https://nodejs.org/) 24 or later and your own [Claude API key](#your-claude-api-key).
 
-```sh
-npm ci
-npm run dev
-```
+1. Get the code and install the dependencies:
 
-The app is then at http://localhost:5173.
+   ```sh
+   git clone https://github.com/dvitter/aisdlc-kanban.git
+   cd aisdlc-kanban
+   npm ci
+   ```
+
+2. Create a file named `.env` in the repo's root folder, containing your key:
+
+   ```
+   ANTHROPIC_API_KEY=your-key-here
+   ```
+
+   Git ignores this file. Never commit it or share it.
+
+3. Start the app:
+
+   ```sh
+   npm run dev
+   ```
+
+4. Open http://localhost:5173. Paste your key into the dialog that appears (or select the key button), enter a repo URL and select Update.
+
+The website doesn't read `.env`: it only uses the key you enter in the browser. The `.env` file is for the [accuracy trial](#ai-reading-accuracy-trial), which runs outside the browser.
+
+In Claude Code, `/run-kanban` starts the app and `/stop-kanban` stops it. Otherwise, press Ctrl+C to stop it.
+
+## Development
 
 ### Checks
 
@@ -62,7 +100,7 @@ The app is then at http://localhost:5173.
 
 ### AI reading accuracy trial
 
-Put `ANTHROPIC_API_KEY=your-key` in a `.env` file (git ignores it), then run `node --env-file=.env docs/tests/accuracy/run.ts`. It makes 20 Claude API calls on your account.
+With your key in [.env](#run-it-locally), run `node --env-file=.env docs/tests/accuracy/run.ts`. It checks how accurately Claude reads two sample status files, and makes 20 Claude API calls on your account.
 
 ### Publishing
 
