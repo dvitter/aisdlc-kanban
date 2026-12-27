@@ -121,6 +121,112 @@ svg {
   gap: 8px;
 }
 
+.urlbar {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  gap: 8px;
+  order: 1;
+  min-width: 0;
+}
+
+.combo {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.combo:focus-within {
+  border-color: var(--primary);
+}
+
+.combo input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.combo-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.combo-toggle:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.combo-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.combo-list [role="option"] {
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.combo-list [role="option"]:hover,
+.combo-list [aria-selected="true"] {
+  background: var(--background);
+  color: var(--primary);
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--divider);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  border-left-color: var(--danger);
+}
+
+.message.error > svg {
+  color: var(--danger);
+}
+
+.message-title {
+  font-weight: 600;
+}
+
 main {
   display: flex;
   flex: 1;
@@ -379,8 +485,19 @@ main {
     font-size: 1.25rem;
   }
 
+  .urlbar {
+    flex: 1;
+    flex-direction: row;
+    order: 0;
+    max-width: 720px;
+  }
+
   .header-actions {
     margin-left: auto;
+  }
+
+  .message {
+    margin: 16px 24px 0;
   }
 
   .toolbar {
