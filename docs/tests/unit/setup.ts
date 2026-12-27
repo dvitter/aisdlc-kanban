@@ -16,3 +16,13 @@ afterEach(() => {
   vi.useRealTimers();
   window.localStorage.clear();
 });
+
+// jsdom does not implement modal dialogs.
+if (typeof HTMLDialogElement !== "undefined") {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+}
