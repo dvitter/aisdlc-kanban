@@ -13,7 +13,7 @@ Public GitHub repos only, through the GitHub REST API without sign-in.
 - If GitHub returns a truncated tree and no match is found, say that the search was incomplete **(proposed)**.
 
 ## Limits
-- Without sign-in GitHub allows 60 requests an hour per IP address. One load uses up to four.
+- Without sign-in GitHub allows 60 requests an hour per IP address. One load uses up to five, when the file is only found by searching the tree.
 - A file over 200 KB is not sent to the AI; the user is told it is too large **(proposed)**.
 
 ## Failures

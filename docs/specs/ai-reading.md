@@ -29,7 +29,7 @@ A list of items in the order they appear in the file.
 The reply is untrusted, like the file.
 - Use it only if `stop_reason` is `end_turn` and it passes a runtime check of the schema. A refusal, a cut-off or an invalid reply is an error, and the saved board stays.
 - All text is shown as plain text.
-- A link is shown only if it resolves to `http` or `https`. Relative targets resolve against the folder of the `STATUS.md` file on github.com. Anything else is shown as text.
+- A link is shown only if it resolves to `http` or `https`. Relative targets resolve against the folder of the `STATUS.md` file on github.com; a leading `/` means the root of the repo, as on GitHub. Anything else is shown as text.
 - Links open in a new tab with `rel="noopener noreferrer"`.
 
 ## Accuracy

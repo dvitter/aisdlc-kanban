@@ -227,6 +227,22 @@ svg {
   font-weight: 600;
 }
 
+.message .button {
+  margin-top: 8px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  color: var(--muted);
+}
+
+.loading:not(:empty) {
+  padding-top: 12px;
+}
+
 main {
   display: flex;
   flex: 1;
@@ -540,7 +556,11 @@ main {
   }
 
   .notice {
-    padding: 0 24px 12px;
+    padding: 12px 24px;
+  }
+
+  .loading {
+    padding: 0 24px;
   }
 
   .tabs {
@@ -615,10 +635,20 @@ main {
   .tabs {
     scroll-behavior: smooth;
   }
+
+  .loading svg {
+    animation: spin 1s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
   }
 }
