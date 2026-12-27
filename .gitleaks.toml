@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Git-ignored local secrets and third-party code"
+paths = ['''(^|[\\/])\.env$''', '''(^|[\\/])node_modules[\\/]''']

@@ -8,6 +8,7 @@ Guidance for AI agents working in this repo. The project follows the AI SDLC sta
 - Specs go in `/docs/specs`. Each time a new spec is added, update `/docs/spec.md` to include it.
 - Source code goes in `/src`, tests in `/docs/tests`.
 - Keep `/docs/STATUS.md` current, and give every item its SDLC stage.
+- Run `npm run check` before declaring a task done (see [docs/STANDARDS.md](docs/STANDARDS.md#npm-run-check)).
 
 ## Where the docs come from
 

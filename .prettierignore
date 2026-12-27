@@ -1,0 +1,10 @@
+dist
+coverage
+playwright-report
+test-results
+.playwright-mcp
+package-lock.json
+# Documents are written by hand and are not reformatted
+*.md
+docs/mockups
+docs/tests/fixtures

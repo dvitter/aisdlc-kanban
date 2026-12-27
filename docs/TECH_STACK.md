@@ -24,7 +24,7 @@ The MVP is a single responsive React website written in TypeScript, with its sou
 | --- | --- |
 | Build | Vite with `@vitejs/plugin-react`, with npm as the package manager |
 | Type definitions | `@types/react`, `@types/react-dom`, `@types/node` |
-| Unit and component tests | Vitest with React Testing Library (including `@testing-library/user-event` and `@testing-library/jest-dom`) and jsdom; at least 80% coverage (`@vitest/coverage-v8`) |
+| Unit and component tests | Vitest with React Testing Library (including its `@testing-library/dom` peer, `@testing-library/user-event` and `@testing-library/jest-dom`) and jsdom; at least 80% coverage (`@vitest/coverage-v8`) |
 | End-to-end tests | Playwright |
 | Browser checks by agents | Playwright MCP (`.mcp.json`) |
 | Code checks | Prettier, ESLint (`typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y` and the `complexity` rule, maximum 15) and `tsc` |
