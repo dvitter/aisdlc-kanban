@@ -49,3 +49,24 @@ export function claudeError(status: number, message: string) {
     { "x-should-retry": "false" },
   );
 }
+
+export type Route = () => Response | Promise<Response>;
+
+export const REPO_API = "https://api.github.com/repos/o/r";
+
+export function fileReply(text: string, size = text.length) {
+  return json({
+    type: "file",
+    size,
+    content: Buffer.from(text).toString("base64"),
+  });
+}
+
+/** GitHub replies for o/r by path; anything else is not found. */
+export function githubRoutes(routes: Record<string, Route>) {
+  return (url: string) => {
+    const path = url.slice(REPO_API.length).split("?")[0] ?? "";
+    const route = routes[path];
+    return route ? route() : json({ message: "Not Found" }, 404);
+  };
+}
