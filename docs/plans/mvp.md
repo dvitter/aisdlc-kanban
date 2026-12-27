@@ -19,6 +19,7 @@ src/web/
 docs/tests/
   unit/         Vitest
   e2e/          Playwright
+  fixtures/     sample files and expected results
 ```
 
 Logic outside `components/` has no React code, so it can be tested on its own.
@@ -31,9 +32,9 @@ Each step is one branch with its tests, reviewed before merging.
 
 | Step | Work | Specs | Done when |
 | --- | --- | --- | --- |
-| 1. Setup | Vite, React and TypeScript project; Prettier, ESLint, `tsc`, Vitest, Playwright, gitleaks; `check`, `check:quick` and `format`; GitHub Actions; add `npm run check` to AGENTS.md | [STANDARDS](../STANDARDS.md#npm-run-check) | `npm run check` and CI pass on an empty app |
-| 2. Accuracy trial | A small script that runs the planned prompt and schema on this repo's STATUS.md 10 times, with timings; key from the git-ignored `.env` | [AI reading](../specs/ai-reading.md) | Results are accurate and fast enough, or the model, effort or prompt is changed |
-| 3. Shell and board | Theme, header, pipeline, columns, cards, details dialog, completed toggle, phone tabs and swipe, all from the sample data | [Board](../specs/board.md), [Appearance](../specs/appearance.md) | The sample board matches mockup 07 at desktop, tablet and 360px |
+| 1. Setup | Vite, React and TypeScript project; Prettier, ESLint, `tsc`, Vitest, Playwright, gitleaks; `check`, `check:quick` and `format`; GitHub Actions, which installs gitleaks; add `npm run check` to AGENTS.md | [STANDARDS](../STANDARDS.md#npm-run-check) | `npm run check` and CI pass on an empty app |
+| 2. Accuracy trial | Write the schema, item types, prompt and request in `src/web/ai/`, and a small script that runs that code 10 times each on this repo's STATUS.md and the [test cases](../tests/fixtures/status-cases.md), with timings. Node runs the script directly, so these files import each other with `.ts` extensions; the key comes from the git-ignored `.env` (`node --env-file=.env`) | [AI reading](../specs/ai-reading.md) | Results are accurate and fast enough, or the model, effort or prompt is changed |
+| 3. Shell and board | Theme, header, pipeline, columns, cards, details dialog, completed toggle, phone tabs and swipe, all from the sample data | [Board](../specs/board.md), [Appearance](../specs/appearance.md) | The sample board matches mockup 07 at desktop width; tablet and 360px follow [BRANDING](../BRANDING.md#board) and the [Board spec](../specs/board.md#screen-sizes) |
 | 4. Repo input and storage | URL parsing, combobox, recent and selected URL, saved boards, theme choice | [Repository input](../specs/repo-input.md), [Storage](../specs/storage.md) | Choices survive a reload; corrupt and blocked storage are tested |
 | 5. GitHub | Repo check and search order, size limit, error cases | [Finding STATUS.md](../specs/status-file.md) | Each search step and failure is tested with mocked responses |
 | 6. Claude | Key dialog, request, validation, safe links | [API key](../specs/api-key.md), [AI reading](../specs/ai-reading.md) | A real load works by hand; tests use mocked responses |
@@ -41,7 +42,7 @@ Each step is one branch with its tests, reviewed before merging.
 | 8. Test on devices | Accuracy check, 15-second target, iOS Safari and Android Chrome, keyboard and contrast, `ui-check` and `reviewer` agents | All | Every "Done when" item in the intent passes |
 | 9. Deploy | GitHub Pages workflow, base path `/aisdlc-kanban/`, content security policy limiting connections to the site, `api.github.com` and `api.anthropic.com` **(proposed)** | [TECH_STACK](../TECH_STACK.md) | The published site loads this repo's board |
 
-Steps 3 to 6 can be built in any order after step 1. Step 2 comes early because it carries the most risk; it needs an API key.
+Step 5 can be built any time after step 1. Steps 3, 4 and 6 use the item types from step 2, so they follow it. Step 2 comes early because it carries the most risk; it needs an API key.
 
 ## Testing
 - Unit and component tests mock GitHub and Claude. No test uses the real network or a real key.

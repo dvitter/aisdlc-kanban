@@ -33,4 +33,4 @@ The reply is untrusted, like the file.
 - Links open in a new tab with `rel="noopener noreferrer"`.
 
 ## Accuracy
-Run the reading of this repo's [STATUS.md](../STATUS.md) 10 times **(proposed count)**. It passes when every run has every item, with the right kind, stage and state, in order, and nothing extra. Titles may vary in wording.
+Run the reading of this repo's [STATUS.md](../STATUS.md) and of the [test cases](../tests/fixtures/status-cases.md) 10 times each **(proposed count)**. The test cases' [expected result](../tests/fixtures/status-cases.expected.json) covers blocked items, issues, Monitor and Maintain, blank and unknown stages, other states, sub-tasks, placeholder rows and an instruction planted in the file. It passes when every run has every item, with the right kind, stage and state, in order, and nothing extra. Titles may vary in wording.

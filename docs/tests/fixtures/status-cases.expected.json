@@ -1,0 +1,14 @@
+[
+  { "kind": "story", "title": "Choose what goes in the first release", "stage": "plan", "state": "done" },
+  { "kind": "story", "title": "Sketch the recipe page", "stage": "design", "state": "in_progress" },
+  { "kind": "story", "title": "Import recipes from a web page", "stage": "build", "state": "blocked" },
+  { "kind": "story", "title": "Test search with 10,000 recipes", "stage": "test", "state": "not_started" },
+  { "kind": "story", "title": "Publish the beta", "stage": "deploy", "state": "other" },
+  { "kind": "story", "title": "Watch error rates", "stage": "monitor", "state": "in_progress" },
+  { "kind": "story", "title": "Upgrade the database library", "stage": "monitor", "state": "not_started" },
+  { "kind": "story", "title": "Add shopping lists", "stage": "unknown", "state": "not_started" },
+  { "kind": "story", "title": "Translate into French", "stage": "unknown", "state": "other" },
+  { "kind": "story", "title": "Sign-up page", "stage": "deploy", "state": "done" },
+  { "kind": "issue", "title": "Photos upload sideways on some phones", "stage": "test", "state": "in_progress" },
+  { "kind": "issue", "title": "Search ignores accented letters", "stage": "build", "state": "done" }
+]
