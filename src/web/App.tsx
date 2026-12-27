@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Board as BoardData } from "./board/types.ts";
 import { Board } from "./components/Board.tsx";
 import { Header } from "./components/Header.tsx";
+import { KeyDialog } from "./components/KeyDialog.tsx";
 import { Message } from "./components/Message.tsx";
 import { DEFAULT_URL, parseRepoUrl } from "./github/url.ts";
 import { SAMPLE_BOARD } from "./sample/sample.ts";
@@ -13,7 +14,7 @@ function initialView(storage: AppStorage) {
   const firstVisit = storage.recent().length === 0 && !storage.apiKey();
   const board: BoardData | null =
     storage.board(url) ?? (firstVisit ? SAMPLE_BOARD : null);
-  return { url, board };
+  return { url, board, firstVisit };
 }
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
   const [board, setBoard] = useState(initial.board);
   const [theme, setTheme] = useState(storage.theme);
   const [badUrl, setBadUrl] = useState(false);
+  const [keyOpen, setKeyOpen] = useState(initial.firstVisit);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -60,7 +62,7 @@ export function App() {
         onUrlChange={setUrl}
         onPick={show}
         onUpdate={update}
-        onKey={() => {}}
+        onKey={() => setKeyOpen(true)}
         onToggleTheme={toggleTheme}
       />
       <main>
@@ -83,6 +85,21 @@ export function App() {
           </p>
         )}
       </main>
+      {keyOpen && (
+        <KeyDialog
+          hasKey={Boolean(storage.apiKey())}
+          firstVisit={board === SAMPLE_BOARD}
+          onSave={(key) => {
+            storage.saveApiKey(key);
+            setKeyOpen(false);
+          }}
+          onRemove={() => {
+            storage.removeApiKey();
+            setKeyOpen(false);
+          }}
+          onClose={() => setKeyOpen(false)}
+        />
+      )}
     </div>
   );
 }

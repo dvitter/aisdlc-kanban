@@ -467,6 +467,41 @@ main {
   list-style: none;
 }
 
+.hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.dialog label {
+  display: block;
+  margin: 16px 0 4px;
+  font-weight: 600;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.button.danger {
+  color: var(--danger);
+}
+
 .links a {
   display: inline-block;
   min-height: 44px;
