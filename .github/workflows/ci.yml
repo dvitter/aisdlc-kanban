@@ -1,8 +1,11 @@
 name: CI
 
 on:
+  # Pushes to main run these checks as part of the deploy workflow.
   push:
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

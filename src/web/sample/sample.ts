@@ -103,7 +103,7 @@ const ITEMS: Item[] = [
     "Build the MVP website",
     "build",
     "in_progress",
-    "React app in /src/web",
+    "Awaiting review and merge",
   ),
   story(
     "Check AI reading accuracy",
@@ -112,7 +112,27 @@ const ITEMS: Item[] = [
     "Needs a Claude API key in .env",
     [link("test cases", "tests/fixtures/status-cases.md")],
   ),
-  story("Publish to GitHub Pages", "deploy", "not_started"),
+  story(
+    "Test on devices",
+    "test",
+    "in_progress",
+    "iOS Safari and Android Chrome not yet tried on real devices",
+  ),
+  story(
+    "Publish to GitHub Pages",
+    "deploy",
+    "in_progress",
+    "Needs the merge to main and Pages turned on",
+  ),
+  {
+    ...story(
+      "ESLint 9 is no longer supported",
+      "build",
+      "blocked",
+      "The accessibility lint plugin does not support ESLint 10 yet",
+    ),
+    kind: "issue",
+  },
 ];
 
 export const SAMPLE_BOARD: Board = {

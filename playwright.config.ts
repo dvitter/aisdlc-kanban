@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const URL = "http://localhost:4173/";
+const URL = "http://localhost:4173/aisdlc-kanban/";
 
 export default defineConfig({
   testDir: "docs/tests/e2e",

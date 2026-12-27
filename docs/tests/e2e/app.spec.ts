@@ -193,3 +193,23 @@ test("the URL can be read at tablet width", async ({ page }) => {
     .evaluate((input) => input.scrollWidth - input.clientWidth);
   expect(cut).toBeLessThanOrEqual(0);
 });
+
+test("the security policy allows everything the app does", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy")) {
+      violations.push(message.text());
+    }
+  });
+  await mockServices(page);
+  await page.goto("./");
+  await page.getByRole("button", { name: "View sample board" }).click();
+  await page.getByRole("button", { name: "Update" }).click();
+  await addKey(page);
+  await expect(page.getByText("Loaded story")).toBeVisible();
+
+  await expect(
+    page.locator('meta[http-equiv="Content-Security-Policy"]'),
+  ).toHaveCount(1);
+  expect(violations).toEqual([]);
+});

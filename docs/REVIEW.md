@@ -97,4 +97,5 @@ Rule of thumb: security holes, data loss, wrong results and broken AGENTS.md rul
 
 | Date | Scope | Outcome | Findings / follow-ups |
 |------|-------|---------|-----------------------|
+| 2026-12-26 | MVP plan steps 1 to 7 (`reviewer` and `ui-check` agents) | Fixed | Claude rate limits shown as network failures; root links with slashed branch names; unreadable URL field at tablet width; smaller accessibility and branding points |
 

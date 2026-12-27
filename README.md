@@ -2,7 +2,7 @@
 
 A website that shows where a project's work stands across the AI SDLC stages. Point it at a public GitHub repo and it reads the repo's `STATUS.md` and lays out each story and issue on a Kanban board. It works in desktop and mobile browsers.
 
-**Status:** the MVP is defined, mockups are in progress, and the app is not built yet. See [STATUS.md](docs/STATUS.md).
+**Status:** the MVP is built but not yet published. AI reading accuracy and real devices are still to be tested. See [STATUS.md](docs/STATUS.md).
 
 ![Mockup of the desktop board](docs/mockups/07-pipeline.png)
 
@@ -46,6 +46,29 @@ Editing stories, private repos, user accounts and a backend.
 | [Status](docs/STATUS.md) | Progress and issues by stage |
 
 ## Setup
+
+You need Node 24 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+The app is then at http://localhost:5173.
+
+### Checks
+
+`npm run check` runs formatting, lint, types, gitleaks, unit tests and end-to-end tests. It needs gitleaks installed (below) and the Playwright browsers: `npx playwright install chromium webkit`.
+
+### AI reading accuracy trial
+
+Put `ANTHROPIC_API_KEY=your-key` in a `.env` file (git ignores it), then run `node --env-file=.env docs/tests/accuracy/run.ts`. It makes 20 Claude API calls on your account.
+
+### Publishing
+
+A push to `main` runs the checks and publishes to GitHub Pages. In the repo's settings, set Pages to deploy from GitHub Actions.
+
+### Secret scanning
 
 A `pre-push` hook runs [gitleaks](https://github.com/gitleaks/gitleaks) on the commits being pushed and blocks the push if it finds a secret. Set it up once in each clone:
 
