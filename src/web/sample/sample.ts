@@ -109,7 +109,7 @@ const ITEMS: Item[] = [
     "Check AI reading accuracy",
     "test",
     "blocked",
-    "Needs a Claude API key in .env",
+    "Needs API credit on the Claude account",
     [link("test cases", "tests/fixtures/status-cases.md")],
   ),
   story(
