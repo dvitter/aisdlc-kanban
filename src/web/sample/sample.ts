@@ -118,12 +118,16 @@ const ITEMS: Item[] = [
   story("Write the MVP tweaks build plan", "build", "done", "Approved", [
     link("changes/mvp-tweaks/plan.md", "changes/mvp-tweaks/plan.md"),
   ]),
+  story("Write the MVP tweaks specs", "design", "done", "Approved", [
+    link("spec.md", "spec.md"),
+    link("specs/", "specs/"),
+  ]),
   story(
-    "Write the MVP tweaks specs",
-    "design",
+    "Close popups on an outside click",
+    "test",
     "in_progress",
-    "Awaiting review",
-    [link("spec.md", "spec.md"), link("specs/", "specs/")],
+    "Awaiting review and a check on real phones",
+    [],
   ),
   {
     ...story(

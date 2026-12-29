@@ -55,7 +55,7 @@ These clarify the original intent. Where they differ from it, or from the [MVP i
 - The banner shows for a file with no stories and not for one with stories, on desktop and at 360px width.
 - `npm run check` passes, with the accuracy test cases updated for stories.
 
-## To settle in the specs (proposed, not yet reviewed)
+## Settled in the specs (approved 2026-12-29)
 - The exact way `STATUS.md` marks stories, so that other repos can follow it.
 - A repo with some grouped and some ungrouped tasks shows the ungrouped ones as their own cards.
 - A story with no tasks or issues yet takes its Done state from what is written.

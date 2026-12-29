@@ -220,3 +220,43 @@ test("the security policy allows everything the app does", async ({ page }) => {
   ).toHaveCount(1);
   expect(violations).toEqual([]);
 });
+
+/** Clicks with a mouse, or taps on a phone. */
+async function press(page: Page, x: number, y: number, touch: boolean) {
+  if (touch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+}
+
+test("a click or tap outside closes each popup", async ({ page, hasTouch }) => {
+  await page.goto("./");
+  const dialog = page.getByRole("dialog");
+
+  // The API key dialog, which opens on a first visit.
+  await expect(dialog).toBeVisible();
+  await press(page, 5, 5, hasTouch);
+  await expect(dialog).toBeHidden();
+
+  // Card details. The click lands on the header's key button, which stays shut.
+  const card = page.getByRole("region").getByRole("button").first();
+  const keyButton = page.getByRole("button", { name: /API key/ });
+  const place = await keyButton.boundingBox();
+  await card.click();
+  await expect(dialog).toBeVisible();
+  await press(page, place!.x + 2, place!.y + 2, hasTouch);
+  await expect(dialog).toBeHidden();
+  await expect(card).toBeFocused();
+});
+
+test("dragging out of the key field keeps the dialog open", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const field = page.getByLabel("Your key");
+  await field.fill("test-key");
+  const box = await field.boundingBox();
+  await page.mouse.move(box!.x + 40, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(5, 5);
+  await page.mouse.up();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});

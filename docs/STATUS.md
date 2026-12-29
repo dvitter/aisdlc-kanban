@@ -22,7 +22,8 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | Publish to GitHub Pages | Deploy | Done | Live at [dvitter.github.io/aisdlc-kanban](https://dvitter.github.io/aisdlc-kanban/) |
 | Define the MVP tweaks | Plan | Done | [changes/mvp-tweaks/intent.md](changes/mvp-tweaks/intent.md): click outside to close popups, central Update spinner, one tile per story |
 | Write the MVP tweaks build plan | Build | Done | [changes/mvp-tweaks/plan.md](changes/mvp-tweaks/plan.md); approved |
-| Write the MVP tweaks specs | Design | In progress | [spec.md](spec.md) and [specs/](specs/) updated; awaiting review |
+| Write the MVP tweaks specs | Design | Done | [spec.md](spec.md) and [specs/](specs/); approved |
+| Close popups on an outside click | Test | In progress | On branch `close-popups`; awaiting review and a check on real phones |
 
 ## Issues
 
