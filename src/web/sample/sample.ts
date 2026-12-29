@@ -112,12 +112,25 @@ const ITEMS: Item[] = [
       "https://dvitter.github.io/aisdlc-kanban/",
     ),
   ]),
+  story("Define the MVP tweaks", "plan", "done", "", [
+    link("changes/mvp-tweaks/intent.md", "changes/mvp-tweaks/intent.md"),
+  ]),
+  story("Write the MVP tweaks build plan", "build", "done", "Approved", [
+    link("changes/mvp-tweaks/plan.md", "changes/mvp-tweaks/plan.md"),
+  ]),
+  story(
+    "Write the MVP tweaks specs",
+    "design",
+    "in_progress",
+    "Awaiting review",
+    [link("spec.md", "spec.md"), link("specs/", "specs/")],
+  ),
   {
     ...story(
       "ESLint 9 is no longer supported",
       "build",
-      "blocked",
-      "The accessibility lint plugin does not support ESLint 10 yet",
+      "done",
+      "Upgraded to ESLint 10",
     ),
     kind: "issue",
   },

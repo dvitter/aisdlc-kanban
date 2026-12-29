@@ -28,7 +28,7 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 
 | Issue | Stage | State | Notes |
 | --- | --- | --- | --- |
-| ESLint 9 is no longer supported | Build | Blocked | `eslint-plugin-jsx-a11y` does not support ESLint 10 yet; TypeScript is also held at 6 for `typescript-eslint` |
+| ESLint 9 is no longer supported | Build | Done | Upgraded to ESLint 10, with a `package.json` override for `eslint-plugin-jsx-a11y`, which does not list 10 yet; remove it when it does. TypeScript is still held at 6 for `typescript-eslint` |
 | API key storage is shared with other Pages sites | Deploy | Done | Closed, not changed: this is a test site and no other sites are hosted on its GitHub Pages domain. Revisit if one is added |
 | Key dialog tab order runs bottom to top on phones | Test | Done | Closed as tested |
 | Recent URL arrow may open the phone keyboard | Test | Done | Closed as tested |

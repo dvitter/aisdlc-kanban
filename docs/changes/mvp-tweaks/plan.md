@@ -65,7 +65,7 @@ Each branch has its tests and is reviewed before merging. Steps 4 and 5 share on
 | 1. Specs | Add the decisions and design above | `docs/spec.md`; `docs/specs/` `ai-reading`, `board`, `messages`, `storage`, `api-key` | Specs reviewed |
 | 2. Close popups | Outside click and tap | `components/Dialog.tsx`, `styles/app.css` | Unit and end-to-end tests cover both popups, mouse and touch, and a drag from the key field |
 | 3. Spinner | Central overlay | `App.tsx`, `styles/app.css` | Tests show it during each step and gone after success, failure and timeout |
-| 4. Story reading | New schema and prompt; restructure this repo's `STATUS.md` and move the open ESLint 9 issue to `mvp-tweaks`; new fixture with stories; update the trial scripts | `ai/`, `docs/STATUS.md`, `docs/tests/accuracy/`, `docs/tests/fixtures/` | The accuracy trial passes 10 of 10 on each file, within 15 seconds |
+| 4. Story reading | New schema and prompt; restructure this repo's `STATUS.md`; new fixture with stories; update the trial scripts | `ai/`, `docs/STATUS.md`, `docs/tests/accuracy/`, `docs/tests/fixtures/` | The accuracy trial passes 10 of 10 on each file, within 15 seconds |
 | 5. Story board | Story Done rule, tiles, story popup, saved board schema, sample board; tell agents in `AGENTS.md` to give each new item a story | `board/`, `components/`, `storage/`, `sample/`, `styles/`, `AGENTS.md` | Tests cover counts, the Done rule, ungrouped cards, a file with no stories and an old saved board |
 | 6. Verify and deploy | `ui-check` and `reviewer` agents, real phones, publish | | Every "Done when" item in the intent passes on the published site |
 
