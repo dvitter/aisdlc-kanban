@@ -19,6 +19,15 @@ A story is Done when every task and issue under it is Done. The state written fo
 ## Toolbar
 Shows when the board was loaded and from which file path, and the completed button.
 
+## Banner when tasks are not grouped
+When a file has tasks or issues but no stories, a banner above the board, to the right of the "Loaded from" text in the toolbar, says:
+
+> Showing individual tasks because STATUS.md does not group them by story or intent. Group the tasks in STATUS.md and the board will show the parent stories.
+
+- On a narrow screen it wraps below that text.
+- It does not show when the file has at least one story, or has no tasks or issues.
+- It is information, not an error.
+
 ## Story tiles
 - Title, up to 2 lines.
 - The counts of open and completed tasks and issues, for example "5 open · 12 done".

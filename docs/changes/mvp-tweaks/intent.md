@@ -28,6 +28,12 @@ These clarify the original intent. Where they differ from it, or from the [MVP i
 - Issues belong to their story and are counted like tasks. An issue with no story gets its own tile.
 - A repo whose `STATUS.md` has no stories shows task cards, as today.
 
+### Banner when tasks are not grouped
+- When `STATUS.md` does not group any tasks by story, and the board falls back to showing every task on its own card, show a banner above the board, to the right of the "Loaded from" message.
+- It says: "Showing individual tasks because STATUS.md does not group them by story or intent. Group the tasks in STATUS.md and the board will show the parent stories."
+- On a narrow screen it wraps below the message.
+- It does not show when the file has at least one story, or has no tasks or issues at all.
+
 ### Story popup
 - Open items: every task and issue under the story that is not Done, each with its stage and state. Issues are labeled.
 - Completed items: a count only.
@@ -46,6 +52,7 @@ These clarify the original intent. Where they differ from it, or from the [MVP i
 - This repo shows exactly two stories, `mvp` (under Completed) and `mvp-tweaks`, with correct open and completed counts, checked over several runs because AI results can vary.
 - Clicking outside closes each popup, by mouse and by touch at 360px width.
 - The spinner is visible on desktop and phone, and a board still appears within 15 seconds.
+- The banner shows for a file with no stories and not for one with stories, on desktop and at 360px width.
 - `npm run check` passes, with the accuracy test cases updated for stories.
 
 ## To settle in the specs (proposed, not yet reviewed)

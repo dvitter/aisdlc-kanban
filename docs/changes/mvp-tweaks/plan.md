@@ -1,6 +1,6 @@
 # MVP tweaks build plan
 
-Builds the [MVP tweaks intent](intent.md): popups close on an outside click, Update shows a central spinner, and the board shows one tile per story. No new dependencies.
+Builds the [MVP tweaks intent](intent.md): popups close on an outside click, Update shows a central spinner, the board shows one tile per story, and a banner explains when it can only show tasks. No new dependencies.
 
 Status: approved, including the [decisions](#decisions) below.
 
@@ -49,7 +49,7 @@ A story with items is Done when all of them are Done; its written `state` counts
 - Columns hold story tiles, then ungrouped cards. Column counts count what is shown.
 - A tile shows the title and "n open · n done".
 - The story popup shows the summary, stage, links, open items (title, stage, state, Issue label) and the completed count. Items in the list are not clickable.
-- A file with no stories looks and behaves as today.
+- A file with no stories shows cards as today, plus a banner in the toolbar, to the right of the "Loaded from" text, saying why. It wraps on narrow screens.
 
 ### Popups
 The change is in `components/Dialog.tsx`, so it covers both popups. A popup closes only when the press and the release are both on the backdrop, so that dragging to select text in the key field does not close it. The dialog is modal, so the click cannot reach a card underneath.
@@ -66,7 +66,7 @@ Each branch has its tests and is reviewed before merging. Steps 4 and 5 share on
 | 2. Close popups | Outside click and tap | `components/Dialog.tsx`, `styles/app.css` | Unit and end-to-end tests cover both popups, mouse and touch, and a drag from the key field |
 | 3. Spinner | Central overlay | `App.tsx`, `styles/app.css` | Tests show it during each step and gone after success, failure and timeout |
 | 4. Story reading | New schema and prompt; restructure this repo's `STATUS.md`; new fixture with stories; update the trial scripts | `ai/`, `docs/STATUS.md`, `docs/tests/accuracy/`, `docs/tests/fixtures/` | The accuracy trial passes 10 of 10 on each file, within 15 seconds |
-| 5. Story board | Story Done rule, tiles, story popup, saved board schema, sample board; tell agents in `AGENTS.md` to give each new item a story | `board/`, `components/`, `storage/`, `sample/`, `styles/`, `AGENTS.md` | Tests cover counts, the Done rule, ungrouped cards, a file with no stories and an old saved board |
+| 5. Story board | Story Done rule, tiles, story popup, ungrouped-tasks banner, saved board schema, sample board; tell agents in `AGENTS.md` to give each new item a story | `board/`, `components/`, `storage/`, `sample/`, `styles/`, `AGENTS.md` | Tests cover counts, the Done rule, ungrouped cards, the banner showing and hidden, and an old saved board |
 | 6. Verify and deploy | `ui-check` and `reviewer` agents, real phones, publish | | Every "Done when" item in the intent passes on the published site |
 
 Source paths without a folder prefix such as `docs/` are under `src/web/`.
