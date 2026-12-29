@@ -38,7 +38,7 @@ const ITEMS: Item[] = [
     "plan",
     "done",
     "Read-only board for public GitHub repos; no editing, private repos, accounts or backend",
-    [link("intents/mvp.md", "intents/mvp.md")],
+    [link("changes/mvp/intent.md", "changes/mvp/intent.md")],
   ),
   story(
     "Choose the tech stack",
@@ -73,7 +73,7 @@ const ITEMS: Item[] = [
     link("specs/", "specs/"),
   ]),
   story("Write the MVP build plan", "build", "done", "Approved", [
-    link("plans/mvp.md", "plans/mvp.md"),
+    link("changes/mvp/plan.md", "changes/mvp/plan.md"),
   ]),
   story("MVP UI mockups", "design", "done", "07 is the chosen design", [
     link("mockups/", "mockups/README.md"),

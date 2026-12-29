@@ -8,7 +8,7 @@ Make a separate pass over every change for each of these:
 
 - **Bugs:** the code does what it's meant to, including when something goes wrong.
 - **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
-- **Matches the intent, spec and plan:** the change does what its intent file in docs/intents, docs/spec.md, the area files in docs/specs/ it touches and its build plan in docs/plans say, with nothing missing and nothing extra. Flag any code or behavior that the specs don't describe, so the spec is updated or the code is removed. Also check that the area files the change affects, and docs/spec.md when its index changes, were updated in the same change.
+- **Matches the intent, spec and plan:** the change does what its intent file (docs/changes/<name>/intent.md), docs/spec.md, the area files in docs/specs/ it touches and its build plan (plan.md in the same folder) say, with nothing missing and nothing extra. Flag any code or behavior that the specs don't describe, so the spec is updated or the code is removed. Also check that the area files the change affects, and docs/spec.md when its index changes, were updated in the same change.
 - **Code quality:** the code is simple and has no dead weight.
 - **Standards:** check the change against docs/STANDARDS.md and report anything that doesn't meet it.
 - **Branding and accessibility:** user-facing changes follow docs/BRANDING.md.

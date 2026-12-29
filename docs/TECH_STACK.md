@@ -32,4 +32,4 @@ The MVP is a single responsive React website written in TypeScript, with its sou
 | CI/CD | GitHub Actions, running `npm run check:quick` |
 | Hosting | GitHub Pages, under `/aisdlc-kanban/`, with a content security policy that limits connections to the site, `api.github.com` and `api.anthropic.com` |
 
-See [STANDARDS.md](STANDARDS.md#npm-run-check) for the checks, [BRANDING.md](BRANDING.md) for styling and the [MVP intent](intents/mvp.md) for behavior.
+See [STANDARDS.md](STANDARDS.md#npm-run-check) for the checks, [BRANDING.md](BRANDING.md) for styling and the [MVP intent](changes/mvp/intent.md) for behavior.

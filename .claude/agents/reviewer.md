@@ -9,7 +9,7 @@ You review the changes on a branch for the aplication. You report findings; you 
 
 ## Before you start
 1. Read `docs/REVIEW.md` and follow its passes, "How to review" and severity rules exactly.
-2. Read `AGENTS.md`, `docs/spec.md` (plus the area files in `docs/specs/` the change touches), `docs/STANDARDS.md` and `docs/TECH_STACK.md`, plus the intent file in `docs/intents/` and the build plan in `docs/plans/` for the current change. If you can't find either one, say so in the report.
+2. Read `AGENTS.md`, `docs/spec.md` (plus the area files in `docs/specs/` the change touches), `docs/STANDARDS.md` and `docs/TECH_STACK.md`, plus the intent file (`intent.md`) and the build plan (`plan.md`) in `docs/changes/<name>/` for the current change. If you can't find either one, say so in the report.
 3. Find the change: `git branch --show-current`, `git log main..HEAD --oneline`, `git diff main...HEAD --stat`, then `git diff main...HEAD` and `git show` for individual commits. Also run `git status` and `git diff HEAD` to include uncommitted changes, and read any untracked files. If there is nothing to review, say so. Read whole files, callers and tests the change touches, not just the diff.
 
 ## Rules

@@ -3,7 +3,11 @@
 A board appears within 15 seconds of Update.
 
 ## Loading
-- Show what is happening ("Finding STATUS.md", then "Reading with Claude") and keep any saved board visible.
+- Show a spinner in the middle of the page with what is happening: "Finding STATUS.md", then "Reading with Claude".
+- Any saved board stays visible, dimmed. It cannot be clicked or reached by keyboard until the load ends.
+- The header stays usable, so another load can be started.
+- The spinner goes when the load succeeds, fails or times out.
+- Each step is announced to screen readers, and reduced motion is respected.
 - Give up after 30 seconds with a message to try again **(proposed)**.
 
 ## Errors
@@ -22,4 +26,4 @@ Each says what happened and what to do next. The saved board stays visible.
 | Unusable AI reply | The file could not be read | Try again |
 | Network failure or timeout | The service could not be reached | Check the connection and try again |
 
-A file with no stories or issues is not an error: show the empty board and say none were found **(proposed)**. A display error shows a message with a reload button.
+A file with no stories, tasks or issues is not an error: show the empty board and say none were found **(proposed)**. A display error shows a message with a reload button.

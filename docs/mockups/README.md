@@ -1,6 +1,6 @@
 # MVP mockups
 
-Screens for [the MVP intent](../intents/mvp.md), following [BRANDING.md](../BRANDING.md). Each PNG is a screenshot of the HTML page with the same name; open the page in a browser to inspect it. The pages are static pictures, so nothing on them works.
+Screens for [the MVP intent](../changes/mvp/intent.md), following [BRANDING.md](../BRANDING.md). Each PNG is a screenshot of the HTML page with the same name; open the page in a browser to inspect it. The pages are static pictures, so nothing on them works.
 
 The `recipe-box` and `private-app` repos are invented example data.
 

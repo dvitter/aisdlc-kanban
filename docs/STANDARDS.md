@@ -4,7 +4,7 @@ Coding standards and best practices for this project.
 
 ## General
 - Keep source code in `/src` and tests in `/docs/tests`.
-- Keep changes small and focused, and trace them to an intent file in `/docs/intents`.
+- Keep changes small and focused, and trace them to an intent file, `/docs/changes/<name>/intent.md`.
 - Never commit secrets.
 - Add or update tests with each behavior change.
 

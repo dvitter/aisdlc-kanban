@@ -53,7 +53,7 @@ Editing stories, private repos, user accounts and a backend.
 
 | Document | Contents |
 | --- | --- |
-| [MVP intent](docs/intents/mvp.md) | What the MVP does and when it is done |
+| [MVP intent](docs/changes/mvp/intent.md) | What the MVP does and when it is done |
 | [Mockups](docs/mockups/README.md) | Screen designs |
 | [Tech stack](docs/TECH_STACK.md) | Technologies used |
 | [Standards](docs/STANDARDS.md) | Coding standards and checks |

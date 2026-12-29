@@ -40,9 +40,9 @@ These clarify the original intent. Where they differ from it, these apply.
 - The hidden Completed column holds every item with a state of Done, whatever its stage.
 - Cards in a column are in the same order as in STATUS.md.
 - The product is called AI-SDLC Kanban for now.
-- Light and dark mode, using Lucide icons (see [BRANDING.md](../BRANDING.md)).
+- Light and dark mode, using Lucide icons (see [BRANDING.md](../../BRANDING.md)).
 - The app starts in dark mode by default, whatever the device setting. A change between dark and light mode is remembered between sessions.
-- The board follows [mockup 07](../mockups/07-pipeline.html): a pipeline header of joined, arrow-shaped stages, each with its own color, icon and card count (colors and styles in [BRANDING.md](../BRANDING.md#board)).
+- The board follows [mockup 07](../../mockups/07-pipeline.html): a pipeline header of joined, arrow-shaped stages, each with its own color, icon and card count (colors and styles in [BRANDING.md](../../BRANDING.md#board)).
 - On phones, stage tabs with counts replace the pipeline header.
 - The Completed column, when shown, joins the end of the pipeline.
 - A card shows a title of up to 2 lines, its state, and an Issue label if it is an issue. A blocked card also highlights its title and previews its notes in up to 2 lines. Tapping a card opens the stage, state, notes and links.

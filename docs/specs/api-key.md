@@ -11,9 +11,9 @@ Each user supplies their own Claude API key. Mockup: [04](../mockups/04-first-vi
 - The dialog advises using a key with a spending limit **(proposed)**, because anything that can run script on the page can read local storage.
 
 ## Without a key
-- On a first visit, the page shows the sample board, marked "Sample", and opens the key dialog. The dialog offers "View sample board" and "Save key".
+- On a first visit, the page shows the sample board, marked "Sample", and opens the key dialog. The dialog offers "View sample board" and "Save key". It closes as [other popups](board.md#closing-popups) do, and closing it discards a half-typed key.
 - Selecting Update without a key opens the dialog. After saving, the load continues **(proposed)**.
 - A returning user without a key still sees saved boards.
 
 ## Sample board
-A copy of this repo's board, bundled with the app as data in the AI output form. It needs no network or key, shows "Sample, not live" instead of a load time, and is never saved as a real board.
+A copy of this repo's board, with its story tiles, bundled with the app as data in the AI output form. It needs no network or key, shows "Sample, not live" instead of a load time, and is never saved as a real board.
