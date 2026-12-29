@@ -29,7 +29,7 @@ Current progress and issues. Every item states which AI SDLC stage it is in: **P
 | Issue | Stage | State | Notes |
 | --- | --- | --- | --- |
 | ESLint 9 is no longer supported | Build | Blocked | `eslint-plugin-jsx-a11y` does not support ESLint 10 yet; TypeScript is also held at 6 for `typescript-eslint` |
-| API key storage is shared with other Pages sites | Deploy | Not started | Any site under `dvitter.github.io` can read local storage; a custom domain would avoid it |
-| Key dialog tab order runs bottom to top on phones | Test | Not started | The buttons are shown in reverse order under 640px |
-| Recent URL arrow may open the phone keyboard | Test | Not started | It focuses the URL field; check on real devices |
-| Closing the key dialog can move focus to the header | Test | Not started | When opened from an error message |
+| API key storage is shared with other Pages sites | Deploy | Done | Closed, not changed: this is a test site and no other sites are hosted on its GitHub Pages domain. Revisit if one is added |
+| Key dialog tab order runs bottom to top on phones | Test | Done | Closed as tested |
+| Recent URL arrow may open the phone keyboard | Test | Done | Closed as tested |
+| Closing the key dialog can move focus to the header | Test | Done | Closed as tested |

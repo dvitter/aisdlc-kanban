@@ -35,13 +35,13 @@ These clarify the original intent. Where they differ from it, or from the [MVP i
 
 ### This repo
 - Restructure [docs/STATUS.md](../../STATUS.md) into two stories, `mvp` and `mvp-tweaks`.
-- Move the MVP's five unfinished issues under `mvp-tweaks`. This change does not fix them, so `mvp-tweaks` stays out of Completed until they are fixed or moved.
+- Move the MVP's one unfinished issue, ESLint 9, under `mvp-tweaks`; the other four were closed on 2026-12-29. This change does not fix it, so `mvp-tweaks` stays out of Completed until it is fixed or moved.
 - The result is two tiles: `mvp-tweaks` on the board, and `mvp` under "Show completed".
 
 ### Out of scope
 - Editing from the board. It stays read-only.
 - Reading intent or plan files to build the board.
-- Fixing the five MVP issues.
+- Fixing the ESLint 9 issue.
 
 ### Done when
 - This repo shows exactly two stories, `mvp` (under Completed) and `mvp-tweaks`, with correct open and completed counts, checked over several runs because AI results can vary.

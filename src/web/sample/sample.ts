@@ -125,8 +125,8 @@ const ITEMS: Item[] = [
     ...story(
       "API key storage is shared with other Pages sites",
       "deploy",
-      "not_started",
-      "A custom domain would avoid it",
+      "done",
+      "Closed, not changed: test site only",
     ),
     kind: "issue",
   },
@@ -134,8 +134,8 @@ const ITEMS: Item[] = [
     ...story(
       "Key dialog tab order runs bottom to top on phones",
       "test",
-      "not_started",
-      "The buttons are shown in reverse order",
+      "done",
+      "Closed as tested",
     ),
     kind: "issue",
   },
@@ -143,8 +143,8 @@ const ITEMS: Item[] = [
     ...story(
       "Recent URL arrow may open the phone keyboard",
       "test",
-      "not_started",
-      "Check on real devices",
+      "done",
+      "Closed as tested",
     ),
     kind: "issue",
   },
@@ -152,8 +152,8 @@ const ITEMS: Item[] = [
     ...story(
       "Closing the key dialog can move focus to the header",
       "test",
-      "not_started",
-      "When opened from an error message",
+      "done",
+      "Closed as tested",
     ),
     kind: "issue",
   },
